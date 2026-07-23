@@ -308,11 +308,7 @@ If you find a bug or have an idea for improving Super Calculator, feel free to o
 
 ---
 
-# 📄 License
 
-This project is licensed under the **MIT License**.
-
----
 
 # 👨‍💻 Author
 
