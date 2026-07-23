@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # ==========================================================
@@ -34,15 +35,21 @@ STATUS_FONT_SIZE: int = 10
 # Paths
 # ============================================================================
 
+# Folder containing this file (inside the PyInstaller bundle)
 PROJECT_ROOT: Path = Path(__file__).resolve().parent
 
+# Read-only application assets
 ASSETS_FOLDER: Path = PROJECT_ROOT / "assets"
-RESULTS_FOLDER: Path = PROJECT_ROOT / "results"
-HISTORY_FOLDER: Path = PROJECT_ROOT / "history"
 
-# WINDOW_ICON must be defined after ASSETS_FOLDER so it resolves
-# to an absolute, correctly-cased path regardless of the current
-# working directory the app is launched from.
+# Writable user data folder
+USER_DATA_FOLDER: Path = (
+    Path(os.environ["LOCALAPPDATA"])
+    / APPLICATION_NAME
+)
+
+RESULTS_FOLDER: Path = USER_DATA_FOLDER / "results"
+HISTORY_FOLDER: Path = USER_DATA_FOLDER / "history"
+
 WINDOW_ICON: Path = ASSETS_FOLDER / "icon.ico"
 
 # ============================================================================
@@ -70,8 +77,6 @@ MAX_RESULT_DIGITS: int = 2_147_481_500
 
 INTERNAL_EXTRA_PRECISION: int = 10
 
-# Digits used for π/e when the user doesn't specify a precision,
-# e.g. `π` instead of `π[100]`.
 DEFAULT_CONSTANT_PRECISION: int = 50
 
 # ============================================================================
@@ -89,7 +94,7 @@ POWER_OPERATOR: str = "^"
 # Supported Constants
 # ============================================================================
 
-PI_SYMBOL: str = "π" 
+PI_SYMBOL: str = "π"
 E_SYMBOL: str = "e"
 
 # ============================================================================
