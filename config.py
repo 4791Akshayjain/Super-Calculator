@@ -70,6 +70,20 @@ OUTPUT_WRITE_CHUNK_SIZE: int = 1_000_000
 AUTO_OPEN_RESULT_LIMIT: int = 100_000_000
 
 # ============================================================================
+# Problem Files (solve from a .txt file)
+# ============================================================================
+
+# Lines starting with this prefix are ignored when reading a problem file.
+PROBLEM_COMMENT_PREFIX: str = "#"
+
+# Added to the problem file's name to build the solution file's name,
+# e.g. problems.txt -> problems_solution.txt
+SOLUTION_FILE_SUFFIX: str = "_solution"
+
+# Filter shown in the Open / Save As dialogs.
+FILE_DIALOG_FILTER: str = "Text files (*.txt);;All files (*)"
+
+# ============================================================================
 # Calculation Limits
 # ============================================================================
 
